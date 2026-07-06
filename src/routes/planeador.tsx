@@ -212,5 +212,3 @@ function Planeador() {
   );
 }
 
-// keep imports used
-void Trash2;
