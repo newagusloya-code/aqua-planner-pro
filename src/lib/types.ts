@@ -39,6 +39,11 @@ export interface Ejercicio {
   precauciones: string;
   thumbnailTipo: string;
   movimientoTipo: MovimientoTipo;
+  // Opcionales: personalización de miniatura (ver ExerciseThumbnail.tsx)
+  thumbnailSeed?: number;
+  thumbnailStyle?: "waves" | "bubbles" | "grid" | "rings";
+  thumbnailIcon?: string;
+  thumbnailColorKey?: GrupoMuscular;
 }
 
 export interface EjercicioSesion extends Ejercicio {
