@@ -128,10 +128,7 @@ function Biblioteca() {
             className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md"
           >
             <div className="relative aspect-[3/2] w-full overflow-hidden">
-              <ExerciseThumb categoria={e.categoria} seed={i} />
-              <span className="absolute left-2 top-2 rounded-full bg-background/90 px-2 py-0.5 text-[10px] font-semibold text-foreground shadow-sm">
-                {catEmoji(e.categoria)} {CATEGORIA_ABBR[e.categoria]}
-              </span>
+              <ExerciseThumbnail ejercicio={e} />
               <span className="absolute right-2 top-2 rounded-full bg-primary/90 px-2 py-0.5 text-[10px] font-semibold text-primary-foreground shadow-sm">
                 ⏱ {fmtDur(e.duracionSeg)}
               </span>
