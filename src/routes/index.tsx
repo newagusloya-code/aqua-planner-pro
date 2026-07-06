@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { Search, Filter, CheckCircle2, AlertTriangle, Waves } from "lucide-react";
 import { AppLayout } from "@/components/AppLayout";
-import { ExerciseThumb } from "@/components/ExerciseThumb";
+import { ExerciseThumbnail } from "@/components/ExerciseThumbnail";
 import { useLibrary } from "@/lib/storage";
 import type { Categoria, Equipo, GrupoMuscular } from "@/lib/types";
 import { CATEGORIA_ABBR, EQUIPO_ABBR, GRUPO_ABBR } from "@/lib/types";
