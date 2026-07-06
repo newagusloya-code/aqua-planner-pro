@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowDown, ArrowUp, Save, Trash2, X, Eraser } from "lucide-react";
+import { ArrowDown, ArrowUp, Save, X, Eraser } from "lucide-react";
 import { toast } from "sonner";
 import { AppLayout } from "@/components/AppLayout";
 import { usePlan, useSesiones } from "@/lib/storage";

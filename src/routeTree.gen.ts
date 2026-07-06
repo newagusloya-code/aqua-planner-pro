@@ -9,38 +9,82 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as SesionesRouteImport } from './routes/sesiones'
+import { Route as PlaneadorRouteImport } from './routes/planeador'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as EjercicioIdRouteImport } from './routes/ejercicio.$id'
 
+const SesionesRoute = SesionesRouteImport.update({
+  id: '/sesiones',
+  path: '/sesiones',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlaneadorRoute = PlaneadorRouteImport.update({
+  id: '/planeador',
+  path: '/planeador',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EjercicioIdRoute = EjercicioIdRouteImport.update({
+  id: '/ejercicio/$id',
+  path: '/ejercicio/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/planeador': typeof PlaneadorRoute
+  '/sesiones': typeof SesionesRoute
+  '/ejercicio/$id': typeof EjercicioIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/planeador': typeof PlaneadorRoute
+  '/sesiones': typeof SesionesRoute
+  '/ejercicio/$id': typeof EjercicioIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/planeador': typeof PlaneadorRoute
+  '/sesiones': typeof SesionesRoute
+  '/ejercicio/$id': typeof EjercicioIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/planeador' | '/sesiones' | '/ejercicio/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/planeador' | '/sesiones' | '/ejercicio/$id'
+  id: '__root__' | '/' | '/planeador' | '/sesiones' | '/ejercicio/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  PlaneadorRoute: typeof PlaneadorRoute
+  SesionesRoute: typeof SesionesRoute
+  EjercicioIdRoute: typeof EjercicioIdRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/sesiones': {
+      id: '/sesiones'
+      path: '/sesiones'
+      fullPath: '/sesiones'
+      preLoaderRoute: typeof SesionesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/planeador': {
+      id: '/planeador'
+      path: '/planeador'
+      fullPath: '/planeador'
+      preLoaderRoute: typeof PlaneadorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -48,11 +92,21 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ejercicio/$id': {
+      id: '/ejercicio/$id'
+      path: '/ejercicio/$id'
+      fullPath: '/ejercicio/$id'
+      preLoaderRoute: typeof EjercicioIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  PlaneadorRoute: PlaneadorRoute,
+  SesionesRoute: SesionesRoute,
+  EjercicioIdRoute: EjercicioIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
