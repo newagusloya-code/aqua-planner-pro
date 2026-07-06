@@ -6,7 +6,7 @@ import { ExerciseThumbnail } from "@/components/ExerciseThumbnail";
 import { useLibrary } from "@/lib/storage";
 import type { Categoria, Equipo, GrupoMuscular } from "@/lib/types";
 import { CATEGORIA_ABBR, EQUIPO_ABBR, GRUPO_ABBR } from "@/lib/types";
-import { catEmoji, fmtDur } from "@/lib/utils-app";
+import { fmtDur } from "@/lib/utils-app";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/")({
