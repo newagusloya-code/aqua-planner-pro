@@ -75,14 +75,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Alberca Integral — CMBI" },
+      { title: "Alberca CMBI" },
       {
         name: "description",
         content:
           "Planea sesiones de 45 min de alberca, aquafitness y natación con la biblioteca de ejercicios de CMBI.",
       },
       { name: "author", content: "CMBI" },
-      { property: "og:title", content: "Alberca Integral — CMBI" },
+      { property: "og:title", content: "Alberca CMBI" },
       {
         property: "og:description",
         content: "Biblioteca y planeador de sesiones acuáticas para instructores.",
@@ -92,7 +92,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     links: [
       { rel: "stylesheet", href: appCss },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/cmbi-logo.jpg", type: "image/jpeg" },
     ],
   }),
   shellComponent: RootShell,

@@ -1,7 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Moon, Sun, LibraryBig, ClipboardList, Bookmark } from "lucide-react";
 import { useTheme } from "@/lib/theme";
-import logo from "@/assets/cmbi-logo.asset.json";
 import { cn } from "@/lib/utils";
 import type { ReactNode } from "react";
 
@@ -22,10 +21,10 @@ export function AppLayout({ children }: { children: ReactNode }) {
       {/* Top header */}
       <header className="sticky top-0 z-30 border-b border-border/60 bg-background/85 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3">
-          <img src={logo.url} alt="CMBI" className="h-10 w-10 rounded-full border border-border shadow-sm" />
+          <img src="/cmbi-logo.jpg" alt="CMBI" className="h-10 w-10 rounded-full border border-border shadow-sm" />
           <div className="min-w-0 flex-1">
             <div className="text-[11px] font-medium uppercase tracking-widest text-muted-foreground">CMBI</div>
-            <h1 className="truncate text-base font-semibold text-foreground sm:text-lg">Alberca Integral</h1>
+            <h1 className="truncate text-base font-semibold text-foreground sm:text-lg">Alberca CMBI</h1>
           </div>
           {/* Desktop nav */}
           <nav className="hidden items-center gap-1 md:flex">
